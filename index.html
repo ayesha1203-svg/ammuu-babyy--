@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff5f9e,#ff1744,#a450ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  font-size:2.4rem;
+  font-weight:800;
+  text-shadow:0 0 25px #fff;
+  margin-bottom:25px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+button{
+  border:none;
+  border-radius:40px;
+  padding:16px 36px;
+  font-size:1.15rem;
+  cursor:pointer;
+  transition:all .35s ease;
+}
+
+#yes{
+  background:#00e676;
+  color:white;
+  box-shadow:0 0 25px #00e676;
+  transform:scale(1);
+}
+
+#no{
+  background:#ff5252;
+  color:white;
+}
+
+.celebration{
+  display:none;
+  text-align:center;
+}
+
+.celebration h2{
+  font-size:2.7rem;
+  margin-bottom:20px;
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+.cute{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-top:10px;
+}
+
+.cute img{
+  width:150px;
+  border-radius:18px;
+}
+
+.hearts{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10%);opacity:1}
+  100%{transform:translateY(110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="proposal">
+  <h1>AMMUUU BABYY, WILL YOU BE MY VALENTINE? 💘</h1>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">Are you sure? 😳</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>I KNEW IT, AMMUU BABYY 💞🥹</h2>
+
+  <div class="cute">
+    <img src="https://media.giphy.com/media/uw0KpagtwEJtC/giphy.gif">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const proposal=document.getElementById("proposal");
+const celebration=document.getElementById("celebration");
+const hearts=document.getElementById("hearts");
+const music=document.getElementById("bgMusic");
+
+let scale=1;
+let texts=[
+  "Are you sure? 😳",
+  "Really? 🥺",
+  "Think again 💭",
+  "Last chance 👀",
+  "YES is waiting 💕"
+];
+let i=0;
+
+/* NO CLICK → YES BIGGER + TEXT CHANGE */
+noBtn.addEventListener("click",()=>{
+  scale+=0.18;
+  yesBtn.style.transform=`scale(${scale})`;
+  i=(i+1)%texts.length;
+  noBtn.innerText=texts[i];
+});
+
+/* YES CLICK → MUSIC + CELEBRATION */
+yesBtn.addEventListener("click",()=>{
+  proposal.style.display="none";
+  celebration.style.display="block";
+  music.play();
+  startHearts();
+});
+
+/* HEART RAIN */
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=Math.random()*2+3+"s";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },220);
+}
+</script>
+
+</body>
+</html>
